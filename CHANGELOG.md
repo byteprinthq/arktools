@@ -1,0 +1,22 @@
+# Changelog
+
+## 1.0.0
+
+Repaired after an audit, before any release:
+
+- Pages in other languages than English showed the names of words when the panel had not loaded them.
+- A wipe or way back with many files runs in the queue, fifty files at a time, shows how far it is and can be stopped.
+- The end of an event compares numbers (the game writes 20.000000), waits and tries again when the server is busy, suspended or starting,
+  is only put off when its restart is called off, and always warns with words.
+- A folder with more than 50,000 files is refused in words; work that took the queue worker down three times is ended, not repeated.
+- One failed question "does this server get the page" no longer hides the page.
+- A server started or a node lost right after an event was set on a stopped server no longer cancels the event's end.
+- Notes of admins and whitelist stay when mods are saved. A second change during long work is answered with "busy".
+- The cluster page says only what it checked. Big player lists and many save files no longer break a page.
+- With Zrzur Bot: a rate event began, ended or could not be ended, and a wipe is done.
+- Work in the background no longer lets the memory of the panel's queue grow from hour to hour.
+
+
+First version: overview, map, mods, rates and timed events, people, saves and wipes with a way back, clusters, restart with warnings.
+Seven languages. Works with Plans. Not yet tried with a real game server.
+- Rates the game wrote with six places read 1.0 and are not marked as wrong; names in Arabic stand at the beginning of the row

@@ -1,0 +1,10 @@
+{
+    "version": 1,
+    "games": ["ark-se", "ark-sa"],
+    "closing": "stays",
+    "limits": {
+        "mods": { "type": "number", "min": 0, "max": 100, "default": 0, "unit": "", "none": 0 },
+        "cluster": { "type": "number", "min": 0, "max": 50, "default": 0, "unit": "", "none": 0 },
+        "events": { "type": "switch", "default": true }
+    }
+}

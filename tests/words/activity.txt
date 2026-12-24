@@ -1,0 +1,39 @@
+restart|Restarted the server with warnings|أعاد تشغيل الخادم مع تنبيه|Server mit Warnung neu gestartet|Serveur redémarré avec avertissements|Reinició el servidor con avisos|Перезапустил сервер с предупреждением|预警后重启了服务器
+rates|Changed the rates|غيّر المعدلات|Raten geändert|Taux modifiés|Cambió los ratios|Изменил рейты|修改了倍率
+event|Started an event with special rates|بدأ فعالية بمعدلات خاصة|Event mit Sonderraten gestartet|Événement aux taux spéciaux lancé|Inició un evento con ratios especiales|Запустил событие с особыми рейтами|开启了特殊倍率活动
+event_end|An event ended and the rates went back|انتهت فعالية وعادت المعدلات|Event beendet, Raten zurück|Événement terminé, taux rétablis|Terminó un evento y volvieron los ratios|Событие закончилось, рейты возвращены|活动结束，倍率已恢复
+event_kept|Kept the rates of an event|أبقى معدلات الفعالية|Event-Raten behalten|Taux de l'événement conservés|Conservó los ratios del evento|Оставил рейты события|保留了活动倍率
+map|Changed the map to :name|غيّر الخريطة إلى :name|Karte auf :name gewechselt|Carte changée en :name|Cambió el mapa a :name|Сменил карту на :name|将地图改为 :name
+mods|Changed the mods of the server|غيّر مودات الخادم|Mods des Servers geändert|Mods du serveur modifiés|Cambió los mods del servidor|Изменил моды сервера|修改了服务器模组
+cluster|Set this server up for the cluster :name|هيأ الخادم للعنقود :name|Server für Cluster :name eingerichtet|Serveur configuré pour le cluster :name|Configuró el servidor para el clúster :name|Настроил сервер для кластера :name|为集群 :name 配置了服务器
+cluster_new|Created the cluster :name|أنشأ العنقود :name|Cluster :name angelegt|Cluster :name créé|Creó el clúster :name|Создал кластер :name|创建了集群 :name
+cluster_add|Added :name to the cluster|أضاف :name إلى العنقود|:name zum Cluster hinzugefügt|:name ajouté au cluster|Añadió :name al clúster|Добавил :name в кластер|将 :name 加入集群
+cluster_remove|Took :name out of the cluster|أخرج :name من العنقود|:name aus dem Cluster genommen|:name retiré du cluster|Sacó :name del clúster|Убрал :name из кластера|将 :name 移出集群
+cluster_rules|Changed the rules of the cluster|غيّر قواعد العنقود|Cluster-Regeln geändert|Règles du cluster modifiées|Cambió las reglas del clúster|Изменил правила кластера|修改了集群规则
+wipe|Wiped the server|مسح الخادم|Server gewipt|Serveur wipé|Borró el servidor|Сделал вайп|清档
+back|Went back to before a wipe|استعاد ما قبل المسح|Stand vor einem Wipe zurückgeholt|Retour avant un wipe|Volvió antes de un borrado|Откатил вайп|还原到清档前
+forget|Deleted old files of a wipe|حذف ملفات مسح قديمة|Alte Wipe-Dateien gelöscht|Anciens fichiers de wipe supprimés|Borró archivos antiguos|Удалил старые файлы вайпа|删除了旧清档文件
+wild|Removed the wild creatures|أزال المخلوقات البرية|Wilde Kreaturen entfernt|Créatures sauvages supprimées|Eliminó las criaturas salvajes|Убрал диких существ|清除了野生生物
+save|Saved the world|حفظ العالم|Welt gespeichert|Monde sauvegardé|Guardó el mundo|Сохранил мир|保存了世界
+time|Set the time of day to :name|ضبط وقت اليوم على :name|Tageszeit auf :name gesetzt|Heure réglée sur :name|Puso la hora en :name|Установил время :name|将游戏时间设为 :name
+cancel|Called something off|ألغى عملية|Vorgang abgebrochen|Opération annulée|Canceló una operación|Отменил действие|中止了操作
+person_kick|Kicked :name|طرد :name|:name gekickt|:name expulsé|Expulsó a :name|Выгнал :name|踢出了 :name
+person_ban|Banned :name|حظر :name|:name gebannt|:name banni|Baneó a :name|Забанил :name|封禁了 :name
+person_unban|Lifted the ban of :name|رفع حظر :name|Bann von :name aufgehoben|:name débanni|Quitó el ban a :name|Разбанил :name|解封了 :name
+admins_add|Made :name an admin of the game|عيّن :name مشرفًا في اللعبة|:name zum Spiel-Admin gemacht|:name nommé admin du jeu|Hizo admin a :name|Назначил админом :name|将 :name 设为游戏管理员
+admins_remove|Removed the admin :name|أزال المشرف :name|Admin :name entfernt|Admin :name retiré|Quitó al admin :name|Убрал админа :name|移除了管理员 :name
+whitelist_add|Put :name on the whitelist|أضاف :name إلى القائمة البيضاء|:name auf die Whitelist gesetzt|:name ajouté à la liste blanche|Añadió :name a la lista blanca|Добавил :name в белый список|将 :name 加入白名单
+whitelist_remove|Took :name off the whitelist|أزال :name من القائمة البيضاء|:name von der Whitelist genommen|:name retiré de la liste blanche|Quitó :name de la lista blanca|Убрал :name из белого списка|将 :name 移出白名单
+whitelist_on|Turned the whitelist on|فعّل القائمة البيضاء|Whitelist eingeschaltet|Liste blanche activée|Activó la lista blanca|Включил белый список|开启了白名单
+whitelist_off|Turned the whitelist off|أوقف القائمة البيضاء|Whitelist ausgeschaltet|Liste blanche désactivée|Desactivó la lista blanca|Выключил белый список|关闭了白名单
+failed_restart|A restart did not work|تعذرت إعادة التشغيل|Ein Neustart hat nicht geklappt|Un redémarrage a échoué|Un reinicio no funcionó|Перезапуск не удался|重启失败
+failed_rates|Changing the rates did not work|تعذر تغيير المعدلات|Das Ändern der Raten hat nicht geklappt|La modification des taux a échoué|No se pudieron cambiar las tasas|Не удалось изменить рейты|倍率修改失败
+failed_event|Starting an event did not work|تعذر بدء الفعالية|Ein Event ließ sich nicht starten|Le démarrage d'un événement a échoué|No se pudo empezar un evento|Не удалось начать событие|活动启动失败
+failed_event_end|An event could not be ended yet|تعذر إنهاء الفعالية حتى الآن|Ein Event ließ sich noch nicht beenden|Un événement n'a pas encore pu être terminé|Todavía no se pudo terminar un evento|Событие пока не удалось завершить|活动暂时无法结束
+failed_map|Changing the map did not work|تعذر تغيير الخريطة|Das Wechseln der Karte hat nicht geklappt|Le changement de carte a échoué|No se pudo cambiar el mapa|Не удалось сменить карту|地图更换失败
+failed_mods|Changing the mods did not work|تعذر تغيير المودات|Das Ändern der Mods hat nicht geklappt|La modification des mods a échoué|No se pudieron cambiar los mods|Не удалось изменить моды|模组修改失败
+failed_cluster|Setting up the cluster did not work|تعذر إعداد العنقود|Das Einrichten des Clusters hat nicht geklappt|La configuration du cluster a échoué|No se pudo configurar el clúster|Не удалось настроить кластер|集群设置失败
+failed_wipe|A wipe did not work|تعذر المسح|Ein Wipe hat nicht geklappt|Une réinitialisation a échoué|Un borrado no funcionó|Вайп не удался|清档失败
+failed_back|Going back to before a wipe did not work|تعذرت العودة إلى ما قبل المسح|Die Rückkehr vor den Wipe hat nicht geklappt|Le retour avant la réinitialisation a échoué|No se pudo volver a antes del borrado|Не удалось вернуться к состоянию до вайпа|恢复到清档前失败
+failed_whitelist_on|Turning the whitelist on did not work|تعذر تشغيل القائمة البيضاء|Die Whitelist ließ sich nicht einschalten|L'activation de la liste blanche a échoué|No se pudo activar la lista blanca|Не удалось включить белый список|白名单开启失败
+failed_whitelist_off|Turning the whitelist off did not work|تعذر إيقاف القائمة البيضاء|Die Whitelist ließ sich nicht ausschalten|La désactivation de la liste blanche a échoué|No se pudo desactivar la lista blanca|Не удалось выключить белый список|白名单关闭失败

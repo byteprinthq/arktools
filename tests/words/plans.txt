@@ -1,0 +1,7 @@
+mods|Mods per server|عدد المودات لكل خادم|Mods pro Server|Mods par serveur|Mods por servidor|Модов на сервер|每台服务器的模组数
+mods_help|How many mods a server may list. 0 means no limit.|عدد المودات المسموح بها. 0 يعني بلا حد.|Wie viele Mods erlaubt sind. 0 heißt unbegrenzt.|Nombre de mods autorisés. 0 : sans limite.|Cuántos mods se permiten. 0 sin límite.|Сколько модов разрешено. 0 без ограничений.|允许的模组数量，0 为不限。
+cluster|Servers per cluster|عدد الخوادم لكل عنقود|Server pro Cluster|Serveurs par cluster|Servidores por clúster|Серверов в кластере|每个集群的服务器数
+cluster_help|How many servers one cluster may link. 0 means no limit.|عدد الخوادم في العنقود الواحد. 0 يعني بلا حد.|Wie viele Server ein Cluster verbinden darf. 0 heißt unbegrenzt.|Serveurs reliés par cluster. 0 : sans limite.|Servidores por clúster. 0 sin límite.|Серверов в одном кластере. 0 без ограничений.|一个集群可连接的服务器数，0 为不限。
+events|Timed events|الفعاليات المؤقتة|Zeitlich begrenzte Events|Événements temporaires|Eventos temporales|Временные события|限时活动
+events_help|Rates that turn themselves back after a time.|معدلات تعود وحدها بعد مدة.|Raten, die sich selbst zurücksetzen.|Des taux qui se rétablissent seuls.|Ratios que vuelven solos.|Рейты, которые сами возвращаются.|到期自动恢复的倍率。
+closing.stays|Settings and clusters that exist stay as they are.|تبقى الإعدادات والعناقيد الموجودة كما هي.|Vorhandene Einstellungen und Cluster bleiben.|Réglages et clusters existants restent.|Ajustes y clústeres existentes se mantienen.|Имеющиеся настройки и кластеры остаются.|现有设置和集群保持不变。

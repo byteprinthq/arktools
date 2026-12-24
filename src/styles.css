@@ -1,0 +1,950 @@
+/* Your classes start with arktl- so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(arktl);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(arktl);
+@import '@pterodactyl/sdk/theme.css';
+@source './**/*.{ts,tsx}';
+
+/* The panel's quiet colour is hard to read on its cards. With a part of the text colour in it, it reaches 4.5 to 1 in dark and in light. */
+.arktl-page,
+.arktl-form,
+.arktl-ask {
+    --arktl-quiet: color-mix(in oklab, var(--muted-foreground) 22%, var(--foreground));
+    --arktl-bad: color-mix(in oklab, var(--destructive) 20%, var(--foreground));
+}
+/* On light cards more of the red fits in. */
+.light :is(.arktl-page, .arktl-form, .arktl-ask) {
+    --arktl-bad: color-mix(in oklab, var(--destructive) 60%, var(--foreground));
+}
+/* The panel writes some headings and buttons in capitals. Arabic and Chinese have none, and small words are easier to read. */
+.arktl-page :is(button, h2, h3, h4),
+[role='dialog']:has(.arktl-form, .arktl-ask) :is(button, h2, h3) {
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+[role='dialog']:has(.arktl-form, .arktl-ask) {
+    --arktl-quiet: color-mix(in oklab, var(--muted-foreground) 22%, var(--foreground));
+}
+.arktl-page .input-help,
+[role='dialog']:has(.arktl-form, .arktl-ask) :is(p, .input-help):not(.arktl-wrong) {
+    color: var(--arktl-quiet);
+}
+/* The words of a notice stand on the colour of the card, its edge says what it is. */
+.arktl-page [role='alert']:has(> svg, > * > svg),
+.arktl-form [role='alert']:has(> svg, > * > svg) {
+    background: none;
+}
+/* The second kind of button of the panel has a pale box, on which its own words are hard to read. */
+.arktl-page .arktl-text,
+.arktl-form .arktl-text {
+    border-color: var(--border);
+    background: none;
+    color: var(--foreground);
+    transition: border-color 140ms ease-out, transform 140ms ease-out;
+}
+.arktl-page .arktl-text:hover:enabled,
+.arktl-form .arktl-text:hover:enabled {
+    border-color: var(--muted-foreground);
+}
+.arktl-page .arktl-text:active:enabled,
+.arktl-form .arktl-text:active:enabled {
+    transform: scale(0.97);
+}
+.arktl-close {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+}
+[role='dialog']:has(.arktl-close) h2 {
+    padding-inline-end: 2rem;
+}
+
+/* The parts of the page */
+.arktl-page,
+.arktl-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+.arktl-two {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+}
+.arktl-two > * {
+    min-width: 0;
+}
+@media (min-width: 1100px) {
+    .arktl-two {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+}
+.arktl-part {
+    animation: arktl-in 160ms ease-out;
+}
+.arktl-tabs {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+}
+.arktl-tab {
+    position: relative;
+    flex: none;
+    min-height: 2.75rem;
+    color: var(--arktl-quiet, var(--muted-foreground));
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 140ms ease-out;
+}
+.arktl-tab::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--primary);
+    opacity: 0;
+    transform: scaleX(0.5);
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+}
+.arktl-tab:hover,
+.arktl-tab[aria-selected='true'] {
+    color: var(--foreground);
+}
+.arktl-tab[aria-selected='true']::after {
+    opacity: 1;
+    transform: none;
+}
+.arktl-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+.arktl-bar > input {
+    flex: 1 1 12rem;
+    width: auto;
+    min-width: 0;
+}
+.arktl-bar > p {
+    flex: 1 1 14rem;
+}
+
+/* Text */
+.arktl-quiet,
+.arktl-wrong,
+.arktl-none,
+.arktl-new {
+    font-size: 0.875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.arktl-quiet,
+.arktl-none {
+    color: var(--arktl-quiet, var(--muted-foreground));
+}
+.arktl-wrong {
+    color: var(--arktl-bad, var(--destructive));
+}
+.arktl-new {
+    color: color-mix(in oklab, var(--primary) 35%, var(--foreground));
+}
+.arktl-none {
+    padding-block: 0.75rem;
+}
+.arktl-number,
+.arktl-dates,
+.arktl-files {
+    font-variant-numeric: tabular-nums;
+}
+.arktl-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.arktl-link {
+    color: var(--foreground);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.arktl-line {
+    display: block;
+}
+.arktl-links {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+}
+.arktl-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.5rem;
+    color: var(--arktl-quiet, var(--muted-foreground));
+}
+.arktl-links a:hover {
+    color: var(--foreground);
+}
+.arktl-links svg,
+.arktl-plain svg,
+.arktl-quick svg {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+}
+.arktl-waiting {
+    display: flex;
+    justify-content: center;
+    padding-block: 3rem;
+}
+.arktl-problem {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.75rem;
+}
+
+/* Small buttons that are switched on or pressed once */
+.arktl-quick,
+.arktl-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.arktl-quick button,
+.arktl-picks button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    max-width: 100%;
+    padding-inline: 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--card);
+    color: var(--foreground);
+    font-size: 0.875rem;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition: border-color 140ms ease-out, transform 140ms ease-out, opacity 140ms ease-out;
+}
+.arktl-quick svg {
+    color: var(--arktl-quiet, var(--muted-foreground));
+}
+.arktl-quick button:hover,
+.arktl-picks button:hover {
+    border-color: var(--muted-foreground);
+}
+.arktl-quick button:active,
+.arktl-picks button:active {
+    transform: scale(0.97);
+}
+.arktl-picks button[aria-pressed='true'] {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.arktl-quick button:disabled,
+.arktl-picks button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+@media (max-width: 480px) {
+    .arktl-quick {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+.arktl-plain {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    color: var(--arktl-quiet, var(--muted-foreground));
+    cursor: pointer;
+    transition: color 140ms ease-out, transform 140ms ease-out;
+}
+.arktl-plain:hover {
+    color: var(--foreground);
+}
+.arktl-plain:active {
+    transform: scale(0.92);
+}
+.arktl-plain:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+a.arktl-plain {
+    margin-block: -0.625rem;
+}
+.arktl-tab:focus-visible,
+.arktl-plain:focus-visible,
+.arktl-link:focus-visible,
+.arktl-quick button:focus-visible,
+.arktl-picks button:focus-visible,
+.arktl-more > summary:focus-visible,
+.arktl-long:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+}
+
+/* Lists */
+.arktl-rows {
+    display: flex;
+    flex-direction: column;
+}
+.arktl-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    min-height: 3rem;
+    padding-block: 0.625rem;
+    border-bottom: 1px solid var(--border);
+}
+.arktl-row:last-child {
+    border-bottom: 0;
+}
+.arktl-row-text {
+    display: flex;
+    flex: 1 1 16rem;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+}
+.arktl-row-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    min-width: 0;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+/* A name in Arabic stays at the beginning of the row, too. */
+bdi.arktl-row-name {
+    width: fit-content;
+}
+.arktl-row-name .arktl-quiet {
+    font-weight: 400;
+}
+.arktl-row-text > .arktl-quiet:has(> bdi + bdi) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+}
+.arktl-row-acts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+}
+.arktl-row-acts button:not([role='switch']) {
+    min-height: 2.5rem;
+}
+.arktl-long {
+    max-height: 26rem;
+    overflow-y: auto;
+}
+.arktl-found {
+    transition: opacity 140ms ease-out;
+}
+.arktl-found[aria-busy='true'] {
+    opacity: 0.6;
+}
+.arktl-pages {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    font-size: 0.875rem;
+}
+.arktl-dot,
+.arktl-mark {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--muted-foreground);
+}
+.arktl-dot-good {
+    background: var(--success, #3fa66a);
+}
+.arktl-dot-bad {
+    background: var(--destructive);
+}
+.arktl-dot-warn {
+    background: var(--warning, #d59b36);
+}
+.arktl-dot-busy {
+    background: var(--primary);
+    animation: arktl-busy 1.2s ease-in-out infinite alternate;
+}
+.arktl-dot-off {
+    background: none;
+    box-shadow: inset 0 0 0 1.5px var(--muted-foreground);
+}
+.arktl-now {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+.arktl-now > div {
+    flex: 1 1 14rem;
+}
+.arktl-more > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 2.5rem;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    cursor: pointer;
+    list-style: none;
+    overflow-wrap: anywhere;
+}
+.arktl-more > summary::before {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-inline: 0.15rem 0.2rem;
+    border: 0 solid var(--muted-foreground);
+    border-block-end-width: 1.5px;
+    border-inline-end-width: 1.5px;
+    border-radius: 1px;
+    transform: rotate(-45deg);
+    transition: transform 140ms ease-out;
+}
+:dir(rtl).arktl-more > summary::before {
+    transform: rotate(45deg);
+}
+.arktl-more[open] > summary::before {
+    transform: rotate(45deg);
+}
+:dir(rtl).arktl-more[open] > summary::before {
+    transform: rotate(-45deg);
+}
+.arktl-files li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.2rem;
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+}
+.arktl-files li span {
+    flex: none;
+    color: var(--arktl-quiet, var(--muted-foreground));
+}
+.arktl-files.arktl-long {
+    max-height: 11rem;
+    margin-top: 0.25rem;
+    padding-inline-end: 0.5rem;
+}
+
+/* Forms */
+.arktl-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+    animation: arktl-in 160ms ease-out;
+}
+.arktl-step-name {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    outline: none;
+}
+.arktl-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+}
+.arktl-field > label,
+.arktl-label,
+.arktl-choice > legend,
+.arktl-ticks > legend {
+    font-size: 0.875rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+.arktl-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: 1rem;
+}
+.arktl-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem;
+}
+.arktl-inline > .arktl-field {
+    flex: 1 1 14rem;
+}
+.arktl-form input.arktl-short,
+.arktl-setting input.arktl-short {
+    max-width: 12rem;
+}
+.arktl-choice > legend,
+.arktl-ticks > legend {
+    margin-bottom: 0.375rem;
+}
+.arktl-choice > div {
+    display: grid;
+    gap: 0.5rem;
+}
+.arktl-choice label {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: border-color 140ms ease-out;
+}
+.arktl-choice label:hover {
+    border-color: var(--muted-foreground);
+}
+.arktl-choice label[data-on] {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.arktl-choice label[data-off] {
+    opacity: 0.5;
+    cursor: default;
+}
+.arktl-choice label:has(:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+.arktl-choice input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+.arktl-choice-name {
+    font-weight: 500;
+}
+.arktl-tick {
+    display: flex;
+    gap: 0.75rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+.arktl-tick:last-child {
+    border-bottom: 0;
+}
+.arktl-tick > :first-child {
+    position: relative;
+    flex: none;
+    margin-top: 0.15rem;
+}
+/* The box is small, the place to hit it is not. */
+.arktl-tick [role='checkbox']::after {
+    content: '';
+    position: absolute;
+    inset: -12px;
+}
+.arktl-tick > div {
+    flex: 1;
+    min-width: 0;
+}
+.arktl-tick label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+.arktl-dates {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-height: 5.75rem;
+    font-size: 0.875rem;
+}
+.arktl-facts {
+    display: flex;
+    flex-direction: column;
+}
+.arktl-fact {
+    display: grid;
+    gap: 0.125rem 1rem;
+    padding-block: 0.625rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875rem;
+}
+.arktl-fact dt {
+    color: var(--arktl-quiet, var(--muted-foreground));
+}
+.arktl-fact dd {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+@media (min-width: 560px) {
+    .arktl-fact {
+        grid-template-columns: 9rem minmax(0, 1fr);
+    }
+}
+.arktl-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-block: 0.75rem 1rem;
+}
+.arktl-steps li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.arktl-steps li[data-later] {
+    color: var(--arktl-quiet, var(--muted-foreground));
+}
+.arktl-steps li[aria-current] {
+    font-weight: 500;
+}
+.arktl-how {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding-inline-start: 1.25rem;
+    font-size: 0.875rem;
+    list-style: decimal;
+}
+.arktl-group-in {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+.arktl-group-in h4 {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+/* Settings of the game */
+.arktl-settings {
+    display: grid;
+    margin-top: 0.5rem;
+}
+.arktl-setting {
+    position: relative;
+    display: grid;
+    gap: 0.25rem 1.5rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+.arktl-setting:last-child {
+    border-bottom: 0;
+}
+.arktl-setting::before {
+    content: '';
+    position: absolute;
+    inset-block: 1rem;
+    inset-inline-start: -0.75rem;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--primary);
+    opacity: 0;
+    transform: scaleY(0.4);
+    transition: opacity 140ms ease-out, transform 140ms ease-out;
+}
+.arktl-setting[data-dirty]::before {
+    opacity: 1;
+    transform: none;
+}
+.arktl-key {
+    color: var(--arktl-quiet, var(--muted-foreground));
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+}
+@media (min-width: 900px) {
+    .arktl-setting {
+        grid-template-columns: minmax(0, 1fr) 16rem;
+    }
+    .arktl-key {
+        padding-top: 0.25rem;
+        text-align: end;
+    }
+}
+.arktl-save {
+    position: sticky;
+    z-index: 20;
+    bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+    background: var(--popover);
+    animation: arktl-in 180ms ease-out;
+}
+.arktl-save > span {
+    margin-inline-end: auto;
+    font-size: 0.875rem;
+}
+
+/* The panel writes the names of its switches in capitals; here they stand between other names. */
+.arktl-form label,
+.arktl-setting label,
+.arktl-field label {
+    text-transform: none;
+    letter-spacing: normal;
+}
+@media (pointer: coarse), (max-width: 1023px) {
+    .arktl-page button:not([role='switch'], .arktl-link),
+    [role='dialog']:has(.arktl-form, .arktl-ask) button:not([role='switch'], .arktl-link) {
+        min-height: 2.5rem;
+    }
+    .arktl-link {
+        display: inline-block;
+        padding-block: 0.7rem;
+    }
+    .arktl-page [role='switch'],
+    .arktl-form [role='switch'] {
+        position: relative;
+    }
+    .arktl-page [role='switch']::after,
+    .arktl-form [role='switch']::after {
+        content: '';
+        position: absolute;
+        inset: -8px;
+    }
+}
+.arktl-foot {
+    display: flex;
+    gap: 0.75rem;
+}
+/* Some light themes give an empty box the colour of the card. */
+.arktl-ticks input[type='checkbox'] {
+    border: 1px solid var(--border);
+}
+
+/* This extension */
+.arktl-page h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.arktl-title {
+    margin-bottom: 0.25rem;
+}
+.arktl-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    min-height: 2.5rem;
+}
+.arktl-acts,
+.arktl-pending {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-top: 0.75rem;
+}
+.arktl-pending {
+    align-items: flex-end;
+    border-top: 1px solid var(--border);
+    padding-top: 0.75rem;
+}
+.arktl-pending > .arktl-quiet:first-child {
+    margin-inline-end: auto;
+    align-self: center;
+}
+.arktl-acts button,
+.arktl-pending button,
+.arktl-add > button {
+    min-height: 2.5rem;
+}
+.arktl-add {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+.arktl-add > .arktl-field {
+    flex: 1 1 14rem;
+}
+.arktl-add > button {
+    margin-top: 1.6rem;
+}
+.arktl-job {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+}
+.arktl-progress {
+    display: flex;
+    flex: 1 1 18rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    font-size: 0.875rem;
+    color: var(--arktl-quiet, var(--muted-foreground));
+}
+.arktl-progress li {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0.25rem;
+}
+.arktl-progress li[data-done] {
+    border-color: var(--primary);
+}
+.arktl-progress li[aria-current] {
+    border-color: var(--primary);
+    color: var(--foreground);
+    font-weight: 600;
+}
+.arktl-mod {
+    justify-content: flex-start;
+    gap: 0.75rem;
+}
+.arktl-mod input {
+    flex: 1 1 10rem;
+    width: auto;
+    min-width: 0;
+}
+.arktl-place {
+    width: 1.75rem;
+    color: var(--arktl-quiet, var(--muted-foreground));
+}
+.arktl-id {
+    min-width: 7.5rem;
+}
+.arktl-mod .arktl-row-acts {
+    margin-inline-start: auto;
+}
+.arktl-mod .arktl-plain {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+}
+.arktl-rates {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+.arktl-rates th,
+.arktl-rates td {
+    padding: 0.5rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    text-align: start;
+    vertical-align: middle;
+    font-weight: 400;
+}
+.arktl-rates thead th {
+    color: var(--arktl-quiet, var(--muted-foreground));
+    text-transform: none;
+}
+.arktl-rates tbody th > span {
+    display: block;
+}
+.arktl-rates tbody th > span:first-child {
+    font-weight: 500;
+}
+.arktl-rates input {
+    width: 6rem;
+    max-width: 22vw;
+    transition: border-color 160ms ease-out;
+}
+.arktl-rates tr[data-changed] input {
+    border-color: var(--primary);
+}
+.arktl-rates input[aria-invalid] {
+    border-color: var(--destructive);
+}
+.arktl-changes li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    padding-block: 0.3rem;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+.arktl-sub {
+    font-weight: 600;
+}
+.arktl-rule {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+.arktl-code {
+    max-height: 12rem;
+    overflow: auto;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.arktl-fields {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+}
+.arktl-quick {
+    align-items: center;
+    margin-top: 0.75rem;
+}
+@media (prefers-reduced-motion: reduce) {
+    .arktl-page *,
+    .arktl-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* The presets side by side where there is room. */
+.arktl-presets .arktl-choice > div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.5rem;
+}
+.arktl-switch label,
+.arktl-switch label * {
+    text-transform: none;
+}

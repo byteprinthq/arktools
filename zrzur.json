@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "kinds": [
+    { "id": "event_begun", "group": "servers", "for": ["person", "event"], "on": false, "mail": false },
+    { "id": "event_ended", "group": "servers", "for": ["person", "event"], "on": false, "mail": false },
+    { "id": "event_failed", "group": "servers", "for": ["person", "event"], "on": true, "mail": false },
+    { "id": "wipe_done", "group": "servers", "for": ["person", "event"], "on": true, "mail": false }
+  ]
+}

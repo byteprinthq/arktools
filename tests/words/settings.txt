@@ -1,0 +1,14 @@
+rights|Tools for ARK|أدوات ARK|Werkzeuge für ARK|Outils pour ARK|Herramientas para ARK|Инструменты для ARK|ARK 工具
+right_view|See the page|رؤية الصفحة|Seite ansehen|Voir la page|Ver la página|Видеть страницу|查看页面
+right_settings|Change map, mods and rates, run events|تغيير الخريطة والمودات (Mods) والمعدلات وتشغيل الفعاليات|Karte, Mods, Raten ändern, Events starten|Changer carte, mods, taux et événements|Cambiar mapa, mods, ratios y eventos|Менять карту, моды, рейты, события|修改地图、模组、倍率及活动
+right_people|Kick, ban and whitelist|الطرد والحظر والقائمة البيضاء|Kicken, bannen, Whitelist|Expulser, bannir, liste blanche|Expulsar, banear, lista blanca|Кик, бан, белый список|踢出、封禁与白名单
+right_admins|Name admins of the game (very strong)|تعيين مشرفي اللعبة (صلاحية قوية جدًا)|Spiel-Admins ernennen (sehr mächtig)|Nommer des admins du jeu (très puissant)|Nombrar admins del juego (muy potente)|Назначать админов игры (очень сильное право)|任命游戏管理员（权限极大）
+right_wipe|Wipe and go back|المسح والاستعادة|Wipen und zurückholen|Wiper et revenir|Borrar y volver atrás|Вайп и откат|清档与还原
+right_cluster|Link servers into a cluster|ربط الخوادم في عنقود|Server zu Clustern verbinden|Relier des serveurs en cluster|Enlazar servidores en clúster|Объединять серверы в кластер|将服务器组成集群
+right_restart|Restart with warnings, save, time of day|إعادة التشغيل مع تنبيه والحفظ ووقت اليوم|Neustart mit Warnung, Speichern, Tageszeit|Redémarrer, sauvegarder, heure|Reiniciar, guardar, hora|Перезапуск, сохранение, время суток|预警重启、保存、游戏时间
+eggs|Eggs of this game|قوالب (Eggs) هذه اللعبة|Eggs dieses Spiels|Eggs de ce jeu|Eggs de este juego|Egg этой игры|本游戏的 egg
+eggs_help|Empty: found by the start command or a tag ark.|فارغ: يُعرف من أمر التشغيل أو الوسم ark.|Leer: Erkennung über Startbefehl oder Tag ark.|Vide : détection par la commande ou le tag ark.|Vacío: se detecta por el comando o la etiqueta ark.|Пусто: по команде запуска или тегу ark.|留空：按启动命令或 ark 标签识别。
+copies|Wipes that can be undone|عدد عمليات المسح القابلة للتراجع|Rücknehmbare Wipes|Wipes annulables|Borrados reversibles|Откатываемых вайпов|可撤销的清档次数
+copies_help|Older files are deleted for good, once a day. They use disk space.|تُحذف الملفات الأقدم نهائيًا مرة يوميًا، وهي تشغل مساحة.|Ältere werden täglich endgültig gelöscht. Sie belegen Speicher.|Les plus anciens sont supprimés chaque jour. Ils occupent le disque.|Los más antiguos se borran a diario. Ocupan disco.|Старые удаляются раз в день. Занимают диск.|更旧的文件每天永久删除。占用磁盘。
+days|Keep them for (days)|مدة الاحتفاظ بالأيام|Aufbewahrung (Tage)|Conservation (jours)|Conservar (días)|Хранить (дней)|保留天数
+days_help|Older ones are deleted for good.|الأقدم يُحذف نهائيًا.|Ältere werden endgültig gelöscht.|Les plus anciens sont supprimés.|Los más antiguos se borran.|Более старые удаляются.|超期将永久删除。
