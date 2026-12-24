@@ -3,6 +3,8 @@
 What a person who runs an ARK server does by hand, on one page: the map, mods, rates and weekend events, players, wipes with a way back, and
 clusters. For ARK: Survival Evolved and Survival Ascended.
 
+Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+
 ![The overview of an ARK server with its players, mods, running event and last changes](art/page.webp)
 
 This is not an official tool. It has nothing to do with Studio Wildcard, Snail Games or CurseForge.
@@ -179,9 +181,14 @@ extension.
     bash tests/run.sh byteprint-live1        words, units, then every route on a real panel with the pretended server
     bash tests/run.sh byteprint-live1 audit  faults found once, among them a wipe of 20,000 files
 
+## Made by Zrzur
+
+This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
+
 ## Licence
 
-[PolyForm Perimeter 1.0.0](LICENSE). Copyright (c) 2026 Zrzur. In plain words (the licence itself is what counts):
+[PolyForm Perimeter 1.0.0](LICENSE). Copyright (c) 2026 [Zrzur](https://zrzur.com). In plain words (the licence itself is what counts):
 
 - You may use it for free, also on a panel you earn money with.
 - You may read the code, change it for yourself, and send changes back.
