@@ -1,5 +1,6 @@
 import { PageHeading, ServerContentBlock, useServerPermission } from '@pterodactyl/sdk';
-import { useEffect, useState, type ComponentType } from 'react';
+import { useEffect, type ComponentType } from 'react';
+import { useAddress } from './address';
 import { Cluster } from './Cluster';
 import { JobBar } from './Job';
 import { Maps } from './Maps';
@@ -14,33 +15,26 @@ export type Go = (part: string) => void;
 
 const parts: Record<string, ComponentType<{ go: Go }>> = { overview: Overview, map: Maps, mods: Mods, rates: Rates, people: People, saves: Saves, cluster: Cluster };
 
-const asked = () => new URLSearchParams(location.hash.slice(1)).get('part') ?? '';
-
 export default function Page() {
     const { t } = useWords();
     const people = useServerPermission('ext.arktools.people');
     const files = useServerPermission('file.read');
     const reads = useServerPermission('file.read-content');
     const open = ['overview', 'map', 'mods', files && reads && 'rates', people && files && reads && 'people', files && 'saves', 'cluster'].filter((one): one is string => typeof one === 'string');
-    const [chosen, setChosen] = useState(asked);
+    const [chosen, go] = useAddress();
     const part = open.includes(chosen) ? chosen : 'overview';
     const Part = parts[part]!;
     // On a phone the tabs scroll sideways.
     useEffect(() => {
         document.getElementById(`arktl-tab-${part}`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }, [part]);
-    const go: Go = (to) => {
-        setChosen(to);
-        // So that a reload or a link leads to the same part.
-        history.replaceState(history.state, '', `#part=${to}`);
-    };
 
     return (
         <ServerContentBlock title={t('title')}>
             <PageHeading title={t('title')} description={t('about')} />
             <div className='arktl-page'>
                 <JobBar />
-                <div role='tablist' aria-label={t('title')} className='arktl-tabs'>
+                <div role='tablist' data-game-parts='1' aria-label={t('title')} className='arktl-tabs'>
                     {open.map((one, n) => (
                         <button
                             key={one}
@@ -57,7 +51,7 @@ export default function Page() {
                                 const step = event.key === 'ArrowRight' ? right : event.key === 'ArrowLeft' ? -right : 0;
                                 if (!step) return;
                                 const next = open[(n + step + open.length) % open.length]!;
-                                go(next);
+                                go(next, true);
                                 document.getElementById(`arktl-tab-${next}`)?.focus();
                             }}
                         >

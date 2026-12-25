@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'leave_page' => 'Tes modifications ne sont pas enregistrées. Quitter la page ?',
     'title' => 'Outils pour ARK',
     'menu' => 'Outils pour ARK',
     'description' => 'Carte, mods, taux, joueurs, wipes et clusters pour les serveurs ARK.',

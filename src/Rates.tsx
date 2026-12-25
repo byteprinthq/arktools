@@ -1,10 +1,11 @@
-import { Button, Card, Input, Select, toast } from '@pterodactyl/sdk';
+import { Button, Card, Input, Select, toast, useNavigationBlocker } from '@pterodactyl/sdk';
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useAgain, useApi, useRead, type Rates as Data, type Restart } from './api';
 import { Apply } from './Restart';
 import { Choice, Field, Pending, toWrong } from './ui';
 import { exactly, when, useWords } from './words';
+import { sure } from './address';
 
 const hours = [3, 6, 12, 24, 48, 72, 168];
 const valid = (value: string) => /^\d{1,4}(\.\d{1,3})?$/.test(value) && Number(value) >= 0.01 && Number(value) <= 1000;
@@ -48,6 +49,7 @@ export function Rates() {
         },
     });
 
+    useNavigationBlocker(Object.keys(typed).length > 0, { confirm: sure(t('leave_page')) });
     if (!data) return <Pending error={error} again={refetch} />;
     const running = data.state !== 'offline';
     const value = (name: string, now: string | null) => typed[name] ?? data.presets[preset]?.[name] ?? now ?? '1.0';

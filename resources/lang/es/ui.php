@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'leave_page' => 'Tus cambios no están guardados. ¿Salir de la página?',
     'title' => 'Herramientas para ARK',
     'menu' => 'Herramientas para ARK',
     'description' => 'Mapa, mods, ratios, jugadores, borrados y clústeres para servidores ARK.',

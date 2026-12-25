@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'leave_page' => 'You have unsaved changes. Leave this page?',
     'title' => 'Tools for ARK',
     'menu' => 'Tools for ARK',
     'description' => 'Map, mods, rates, players, wipes and clusters for ARK servers.',

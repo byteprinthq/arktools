@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'leave_page' => 'Deine Änderungen sind nicht gespeichert. Seite verlassen?',
     'title' => 'Werkzeuge für ARK',
     'menu' => 'Werkzeuge für ARK',
     'description' => 'Karte, Mods, Raten, Spieler, Wipes und Cluster für ARK-Server.',

@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Input } from '@pterodactyl/sdk';
+import { Alert, Button, Card, Input, useNavigationBlocker } from '@pterodactyl/sdk';
 import { useMutation } from '@tanstack/react-query';
 import { ArrowDown, ArrowUp, Trash2 } from 'lucide-react';
 import { useState } from 'react';
@@ -6,6 +6,7 @@ import { useAgain, useApi, useRead, type Mod, type Mods as Data, type Restart } 
 import { Apply } from './Restart';
 import { Field, Pending, Plain, toWrong } from './ui';
 import { number, useWords } from './words';
+import { sure } from './address';
 
 /** A number typed, or the address of a Steam Workshop page that carries one. */
 export const modNumber = (text: string): string | null => /^\s*(\d{1,12})\s*$/.exec(text)?.[1] ?? /steamcommunity\.com\/(?:sharedfiles|workshop)\/filedetails\/?\?(?:.*&)?id=(\d{1,12})/.exec(text)?.[1] ?? null;
@@ -28,6 +29,7 @@ export function Mods() {
         },
     });
 
+    useNavigationBlocker(() => draft !== null && !!data && JSON.stringify(draft) !== JSON.stringify(data.mods), { confirm: sure(t('leave_page')) });
     if (!data) return <Pending error={error} again={refetch} />;
     const list = draft ?? data.mods;
     const changed = draft !== null && JSON.stringify(draft) !== JSON.stringify(data.mods);

@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'leave_page' => '你的更改尚未保存。要离开页面吗？',
     'title' => 'ARK 工具',
     'menu' => 'ARK 工具',
     'description' => 'ARK 服务器的地图、模组、倍率、玩家、清档与集群。',
