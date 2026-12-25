@@ -32,7 +32,10 @@ final class ToolsforARKProvider extends ExtensionProvider
             Setting::make('copies', 'copies', 3, ['integer', 'between:1,20'])->field('number')->label($say('copies'))->help($say('copies_help')),
             Setting::make('days', 'days', 30, ['integer', 'between:1,365'])->field('number')->label($say('days'))->help($say('days_help')),
         ]));
-        $this->registerApiRoutes();
+        // Only for our own addresses: routes nobody asks for make every page of the panel slower.
+        if (OwnRoutes::needed($this->id())) {
+            $this->registerApiRoutes();
+        }
         // The menu of every server asks this: it goes along with the panel's own answer.
         Along::with($this->id(), fn (User $user, Server $server): array => ['fits' => $user->can('ext.arktools.view', $server) && Place::fits($server)]);
         $this->registerSchedule(function (Schedule $schedule): void {

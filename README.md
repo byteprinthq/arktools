@@ -176,6 +176,12 @@ extension.
 
     byp remove arktools
 
+No file of a server is touched: what was set in the game stays, and so does the folder `.arktools` of each server, with the files a wipe moved aside.
+
+The four tables `arktl_jobs`, `arktl_state`, `arktl_clusters` and `arktl_members` stay in the panel's database (past and planned work, notes, names and
+ends of bans, clusters) and are used again after a new install, so what was planned runs again. `DROP TABLE arktl_members, arktl_clusters, arktl_state, arktl_jobs;` and
+`DELETE FROM migrations WHERE migration LIKE '%arktools%';` remove them.
+
 ## Tests
 
     bash tests/run.sh byteprint-live1        words, units, then every route on a real panel with the pretended server
