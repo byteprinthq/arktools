@@ -309,6 +309,7 @@ a.arktl-plain {
     flex-direction: column;
 }
 .arktl-row {
+    flex: none;
     display: flex;
     flex-wrap: wrap;
     align-items: center;

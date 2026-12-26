@@ -1,4 +1,5 @@
 // node tests/here.mjs: the question behind the menu entry, run with the real query library.
+import { readFileSync } from 'node:fs';
 import { hereQuery } from '../src/here.ts';
 
 // Without a window the library takes this for a server and never asks on an interval.
@@ -48,5 +49,8 @@ is('"not yours" is an answer', { calls: 1, fits: false }, refused);
 is('"not there" is an answer', { calls: 1, fits: false }, gone);
 is('another game is asked once', { calls: 1, fits: false }, plain);
 is('nothing to ask', { calls: 0, fits: false }, none);
+// A list with a height of its own is a flex column: without this its rows are pressed together instead of the list scrolling.
+const row = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8').match(/^\.arktl-row \{([^}]*)\}/m)?.[1] ?? '';
+is('a row keeps its height in a long list', true, /\bflex: none;/.test(row));
 console.log(`${asked} asked, ${wrong} wrong`);
 process.exit(wrong ? 1 : 0);

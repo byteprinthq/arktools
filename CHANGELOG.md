@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+- In a long list the rows keep their height and the list scrolls, instead of the rows being pressed together
+
 ## 1.0.2
 
 - Every page of the panel starts faster: the addresses of Tools for ARK are only read when somebody asks for them
