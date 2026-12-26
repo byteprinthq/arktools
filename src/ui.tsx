@@ -1,7 +1,8 @@
 import { Button, cn, Dialog, Spinner } from '@pterodactyl/sdk';
 import { X } from 'lucide-react';
-import { createContext, useContext, useEffect, useId, useState, type ButtonHTMLAttributes, type ComponentProps, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useId, useState, type ButtonHTMLAttributes, type Ref, type ComponentProps, type ReactNode } from 'react';
 import { useWords } from './words';
+import { mark, markClose } from './mark';
 
 /** Loading and "did not work", the same everywhere. */
 export function Pending({ error, again }: { error: unknown; again: () => void }) {
@@ -33,8 +34,8 @@ export const Wrong = ({ error }: { error: unknown }) => {
 export const Dot = ({ tone }: { tone: 'good' | 'bad' | 'warn' | 'busy' | 'off' }) => <span aria-hidden className={cn('arktl-dot', `arktl-dot-${tone}`)} />;
 
 /** A button that is only its sign, without a box around it. */
-export const Plain = ({ label, className, ...rest }: { label: string } & ButtonHTMLAttributes<HTMLButtonElement>) => (
-    <button type='button' aria-label={label} title={label} className={cn('arktl-plain', className)} {...rest} />
+export const Plain = ({ label, className, ref, ...rest }: { label: string; ref?: Ref<HTMLButtonElement> } & ButtonHTMLAttributes<HTMLButtonElement>) => (
+    <button ref={ref} type='button' aria-label={label} title={label} className={cn('arktl-plain', className)} {...rest} />
 );
 
 const Leave = createContext<() => void>(() => {});
@@ -55,7 +56,7 @@ export function Box({ children, dirty, busy, onClose, ...rest }: ComponentProps<
         <Leave.Provider value={leave}>
             <Dialog hideCloseIcon {...rest} onClose={leave}>
                 {children}
-                <Plain label={t('close')} className='arktl-close' disabled={busy} onClick={leave}>
+                <Plain ref={markClose} label={t('close')} className='arktl-close' disabled={busy} onClick={leave}>
                     <X aria-hidden />
                 </Plain>
                 <Sure
@@ -91,7 +92,7 @@ export function Sure({ open, title, go, stay, pending, error, onClose, onGo, chi
     const { t } = useWords();
     return (
         <Dialog hideCloseIcon open={open} title={title} preventExternalClose={pending} onClose={onClose}>
-            <span className='arktl-ask'>{children}</span>
+            <span ref={mark} className='arktl-ask'>{children}</span>
             <Wrong error={error} />
             <Dialog.Footer>
                 <Button isSecondary color='grey' disabled={pending} onClick={onClose}>

@@ -3,6 +3,7 @@ import { useState, type ReactNode } from 'react';
 import type { Restart } from './api';
 import { Box, Field, Picks, Shut, Wrong } from './ui';
 import { useWords } from './words';
+import { mark } from './mark';
 
 const times = [30, 15, 10, 5, 2, 1];
 
@@ -44,7 +45,7 @@ export function Apply({
 
     return (
         <Box open={open} onClose={onClose} title={title} busy={pending}>
-            <div className='arktl-form'>
+            <div ref={mark} className='arktl-form'>
                 {children}
                 {running ? (
                     <>

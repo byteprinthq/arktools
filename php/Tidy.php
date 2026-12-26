@@ -10,7 +10,7 @@ use Throwable;
 /** Once a day: old files of wipes beyond what the owner keeps are deleted, and old lines of the history. */
 final class Tidy
 {
-    public static function all(): void
+    public static function all(float $until = INF): void
     {
         $copies = max(1, (int) (Extensions::settings('arktools')->get('copies') ?? 3));
         $days = max(1, (int) (Extensions::settings('arktools')->get('days') ?? 30));
@@ -23,10 +23,21 @@ final class Tidy
         }
         foreach ($kept as $jobs) {
             foreach ($jobs as $place => [$id, $old]) {
+                if (microtime(true) > $until) {
+                    break 2;
+                }
                 if ($place >= $copies || $old) {
                     try {
-                        self::forget(Job::query()->findOrFail($id));
+                        $job = Job::query()->findOrFail($id);
+                        $node = $job->server()?->node_id;
+                        if ($node !== null && Round::leftOut($node)) {
+                            continue;
+                        }
+                        self::forget($job);
                     } catch (Throwable $problem) {
+                        if (isset($node) && Round::noAnswer($problem)) {
+                            Round::leaveOut($node);
+                        }
                         report($problem);
                     }
                 }

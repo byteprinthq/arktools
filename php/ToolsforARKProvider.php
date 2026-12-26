@@ -39,8 +39,13 @@ final class ToolsforARKProvider extends ExtensionProvider
         // The menu of every server asks this: it goes along with the panel's own answer.
         Along::with($this->id(), fn (User $user, Server $server): array => ['fits' => $user->can('ext.arktools.view', $server) && Place::fits($server)]);
         $this->registerSchedule(function (Schedule $schedule): void {
-            $schedule->call(Jobs::tick(...))->everyMinute()->name('arktools:jobs')->withoutOverlapping(5);
-            $schedule->call(Tidy::all(...))->dailyAt('04:50')->name('arktools:tidy')->withoutOverlapping(60);
+            // Both ask nodes, so the schedule only puts them into the queue, and only when there is something.
+            $schedule->call(function (): void {
+                Round::dispatch('jobs');
+            })->everyMinute()->name('arktools:jobs')->withoutOverlapping(5)->when(Jobs::waits(...));
+            $schedule->call(function (): void {
+                Round::dispatch('tidy');
+            })->dailyAt('04:50')->name('arktools:tidy')->withoutOverlapping(60)->when(fn (): bool => (bool) rescue(fn (): bool => Job::query()->exists(), false, false));
         });
     }
 }

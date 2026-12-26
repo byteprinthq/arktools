@@ -17,16 +17,16 @@
 }
 /* The panel writes some headings and buttons in capitals. Arabic and Chinese have none, and small words are easier to read. */
 .arktl-page :is(button, h2, h3, h4),
-[role='dialog']:has(.arktl-form, .arktl-ask) :is(button, h2, h3) {
+[role='dialog'][data-arktools] :is(button, h2, h3) {
     letter-spacing: normal;
     text-transform: none;
 }
 
-[role='dialog']:has(.arktl-form, .arktl-ask) {
+[role='dialog'][data-arktools] {
     --arktl-quiet: color-mix(in oklab, var(--muted-foreground) 22%, var(--foreground));
 }
 .arktl-page .input-help,
-[role='dialog']:has(.arktl-form, .arktl-ask) :is(p, .input-help):not(.arktl-wrong) {
+[role='dialog'][data-arktools] :is(p, .input-help):not(.arktl-wrong) {
     color: var(--arktl-quiet);
 }
 /* The words of a notice stand on the colour of the card, its edge says what it is. */
@@ -55,7 +55,7 @@
     inset-block-start: 0.75rem;
     inset-inline-end: 0.75rem;
 }
-[role='dialog']:has(.arktl-close) h2 {
+[role='dialog'][data-arktools-close] h2 {
     padding-inline-end: 2rem;
 }
 
@@ -726,7 +726,7 @@ bdi.arktl-row-name {
 }
 @media (pointer: coarse), (max-width: 1023px) {
     .arktl-page button:not([role='switch'], .arktl-link),
-    [role='dialog']:has(.arktl-form, .arktl-ask) button:not([role='switch'], .arktl-link) {
+    [role='dialog'][data-arktools] button:not([role='switch'], .arktl-link) {
         min-height: 2.5rem;
     }
     .arktl-link {
