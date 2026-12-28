@@ -3,7 +3,7 @@
 What a person who runs an ARK server does by hand, on one page: the map, mods, rates and weekend events, players, wipes with a way back, and
 clusters. For ARK: Survival Evolved and Survival Ascended.
 
-Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent): extensions and a new look for Pterodactyl v2.
 
 ![The overview of an ARK server with its players, mods, running event and last changes](art/page.webp)
 
@@ -106,20 +106,20 @@ Each server says what is still missing for transfers, and you choose what may tr
 
 You need Pterodactyl v2.
 
-**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/byteprinthq/arktools/releases/latest). In the admin area open **Extensions**, press **Install**,
+**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/bloxent/arktools/releases/latest). In the admin area open **Extensions**, press **Install**,
 choose the file and tick **Enable after install**. For an update do the same with the newer file; the panel asks before it replaces the old one.
 
-**With one press.** Our free page [Byteprint](https://github.com/byteprinthq/byteprint#install) in the admin area lists all our extensions, installs and updates them, and goes back when
+**With one press.** Our page [Bloxent](https://github.com/bloxent/bloxent#install) in the admin area lists all our extensions, installs and updates them, and goes back when
 you do not like a version. You bring it into the panel once.
 
-**With one line.** [byp](https://github.com/byteprinthq/byteprint) is our free tool for the machine the panel runs on. It installs, updates and takes back:
+**With one line.** [blx](https://github.com/bloxent/bloxent) is our tool for the machine the panel runs on. It installs, updates and takes back:
 
-    byp install https://github.com/byteprinthq/arktools
+    blx install https://github.com/bloxent/arktools
 
 The queue worker and the scheduler of the panel have to run, as the panel itself needs them.
 
 Seven languages: English, Arabic, German, French, Spanish, Russian, Chinese. The panel takes the word in its menu from the package, so that one stays
-English unless the extension [Languages](https://github.com/byteprinthq/languages) is installed.
+English unless the extension [Languages](https://github.com/bloxent/languages) is installed.
 
 ## How a change reaches the game
 
@@ -183,7 +183,7 @@ extension.
 
 ## Remove it
 
-    byp remove arktools
+    blx remove arktools
 
 No file of a server is touched: what was set in the game stays, and so does the folder `.arktools` of each server, with the files a wipe moved aside.
 
@@ -193,12 +193,12 @@ ends of bans, clusters) and are used again after a new install, so what was plan
 
 ## Tests
 
-    bash tests/run.sh byteprint-live1        words, units, then every route on a real panel with the pretended server
-    bash tests/run.sh byteprint-live1 audit  faults found once, among them a wipe of 20,000 files
+    bash tests/run.sh <panel>        words, units, then every route on a real panel with the pretended server
+    bash tests/run.sh <panel> audit  faults found once, among them a wipe of 20,000 files
 
 ## Made by Zrzur
 
-This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+This is part of [Bloxent](https://github.com/bloxent), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
 Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 ## Licence
@@ -212,3 +212,5 @@ Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zr
 - Parts that came from others keep their own licence. They are named in the file.
 
 The source is open to read; it is not "open source" in the sense of the Open Source Initiative, because of the third point.
+
+The line "Bloxent by Zrzur" has to stay visible. Where it is removed or hidden, the extensions of Bloxent stop until it is back. The panel, its servers and its files are not touched, and nothing is sent to us. Other changes to the code are allowed as the license says.
